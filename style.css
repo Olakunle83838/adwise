@@ -1,0 +1,143 @@
+/* ---------- Custom properties ---------- */
+:root {
+  --clr-blue-200: hsl(193, 38%, 86%);
+  --clr-green-300: hsl(150, 100%, 66%);
+  --clr-blue-600: hsl(217, 19%, 38%);
+  --clr-blue-900: hsl(217, 19%, 24%);
+  --clr-blue-950: hsl(218, 23%, 16%);
+
+  --ff-base: 'Manrope', sans-serif;
+  --fw-heavy: 800;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- Base ---------- */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background-color: var(--clr-blue-950);
+  font-family: var(--ff-base);
+  padding: 1.5rem;
+}
+
+/* ---------- Advice card ---------- */
+.advice-card {
+  position: relative;
+  width: 100%;
+  max-width: 33.75rem; /* 540px */
+  background-color: var(--clr-blue-900);
+  border-radius: 0.75rem;
+  padding: 3rem 2rem 3.75rem;
+  text-align: center;
+  box-shadow: 0 30px 60px -20px hsl(218, 40%, 6%, 0.6);
+}
+
+.advice-card__id {
+  color: var(--clr-green-300);
+  font-weight: var(--fw-heavy);
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 1.5rem;
+}
+
+.advice-card__quote {
+  color: hsl(0, 0%, 100%);
+  font-weight: var(--fw-heavy);
+  font-size: 1.5rem;
+  line-height: 1.35;
+  margin-bottom: 2rem;
+}
+
+.advice-card__divider {
+  display: flex;
+  justify-content: center;
+  margin-bottom: -1.75rem; /* let the dice button overlap the divider */
+}
+
+.divider-img--mobile {
+  display: none;
+}
+
+/* ---------- Dice button ---------- */
+.advice-card__dice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.375rem;
+  height: 3.375rem;
+  border-radius: 50%;
+  background-color: var(--clr-green-300);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.advice-card__dice:hover,
+.advice-card__dice:focus-visible {
+  box-shadow: 0 0 2rem 0.25rem var(--clr-green-300);
+}
+
+.advice-card__dice:active {
+  transform: scale(0.96);
+}
+
+.advice-card__dice:focus-visible {
+  outline: 3px solid hsl(0, 0%, 100%);
+  outline-offset: 3px;
+}
+
+/* Simple state feedback while a new quote is loading */
+.advice-card__quote[aria-busy="true"] {
+  opacity: 0.5;
+}
+
+/* ---------- Attribution ---------- */
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+  color: var(--clr-blue-600);
+}
+
+.attribution a {
+  color: var(--clr-green-300);
+}
+
+/* ---------- Responsive: mobile ---------- */
+@media (max-width: 26.25em) { /* 420px */
+  .advice-card {
+    padding: 2.5rem 1.5rem 3.25rem;
+  }
+
+  .advice-card__quote {
+    font-size: 1.25rem;
+  }
+
+  .divider-img--desktop {
+    display: none;
+  }
+
+  .divider-img--mobile {
+    display: block;
+  }
+}
